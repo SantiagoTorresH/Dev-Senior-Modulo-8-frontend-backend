@@ -85,30 +85,30 @@ WSGI_APPLICATION = 'django_api_jwt.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': config('DB_NAME', default='dev_senior_db'),
-        'USER': config('DB_USER', default='admin'),
-        'PASSWORD': config('DB_PASSWORD', default='admin'),
-        'HOST': config('DB_HOST', default='localhost'),
-        'PORT': config('DB_PORT', default='5432'),
-        'OPTIONS': {
-            'connect_timeout': 10,
-            'options': '-c default_transaction_isolation=serializable'
-        },
-        'CONN_MAX_AGE': 600,  # Reutiliza conexiones por 10 minutos
-        'ATOMIC_REQUESTS': True,  # Envuelve cada request en una transacción
-    }
-}
-
-# Configuración alternativa para SQLite
 # DATABASES = {
 #     'default': {
-#         'ENGINE': 'django.db.backends.sqlite3',
-#         'NAME': BASE_DIR / 'db.sqlite3',
+#         'ENGINE': 'django.db.backends.postgresql',
+#         'NAME': config('DB_NAME', default='dev_senior_db'),
+#         'USER': config('DB_USER', default='admin'),
+#         'PASSWORD': config('DB_PASSWORD', default='admin'),
+#         'HOST': config('DB_HOST', default='localhost'),
+#         'PORT': config('DB_PORT', default='5432'),
+#         'OPTIONS': {
+#             'connect_timeout': 10,
+#             'options': '-c default_transaction_isolation=serializable'
+#         },
+#         'CONN_MAX_AGE': 600,  # Reutiliza conexiones por 10 minutos
+#         'ATOMIC_REQUESTS': True,  # Envuelve cada request en una transacción
 #     }
 # }
+
+# Configuración alternativa para SQLite
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}
 
 
 # Password validation

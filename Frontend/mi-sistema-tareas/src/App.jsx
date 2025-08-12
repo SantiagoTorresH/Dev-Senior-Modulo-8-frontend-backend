@@ -7,7 +7,8 @@ import {useState} from "react";
 import AuthPanel from "./components/AuthPanel.jsx";
 
 function App() {
-  const [currentView, setCurrentView] = useState('auth');
+//   const [currentView, setCurrentView] = useState('auth');
+  const [currentView, setCurrentView] = useState('task');
 
   if (currentView === 'auth') {
       return (
