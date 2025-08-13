@@ -1,3 +1,6 @@
+import React, { useContext } from 'react';
+import { AuthContext } from './contexts/AuthContext';
+
 import useFormValidation from "../hooks/useFormValidation.js";
 
 const LoginForm = ({onSwitchToRegister}) => {
@@ -6,6 +9,8 @@ const LoginForm = ({onSwitchToRegister}) => {
         password: '',
     })
 
+    const { isLoggedIn, user, login } = useContext(AuthContext);
+
     const emailProps = getFieldProps('email');
     const passwordProps = getFieldProps('password');
 
@@ -13,7 +18,24 @@ const LoginForm = ({onSwitchToRegister}) => {
         e.preventDefault();
 
         if (validateAll()) {
-            alert("Inicio de sesión exitoso!");
+            const userData = {
+                email: values.email,
+                password: values.password,
+                };
+            
+            login(userData)
+                .then((response) => {
+                    if (response.success) {
+                        alert("Autenticación exitosa");
+                       // Redirecciona al usuario a la página principal
+                        window.location.href = '/';
+                    }else {
+                        alert("Error al autenticar");
+                        }
+                    })
+                    .catch((error) => {
+                        console.error(error);
+                    });
             reset();
         }else{
             alert("Por favor, corrige los errores antes de enviar el formulario.");

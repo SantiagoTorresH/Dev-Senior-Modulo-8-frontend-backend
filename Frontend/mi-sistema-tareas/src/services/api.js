@@ -92,3 +92,50 @@ export const taskAPI = {
         }
     }
 }
+
+/// ------------------
+const api = axios.create({
+  baseURL: 'https://tu-api.localhost',
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+
+// Agrega la función refreshToken
+const refreshToken = async () => {
+  try {
+    const response = await api.post('/token/refresh/', {
+      refresh: localStorage.getItem('refresh_token'),
+    });
+    const newAccessToken = response.data.access;
+    localStorage.setItem('access_token', newAccessToken);
+    return newAccessToken;
+  } catch (error) {
+    console.error(error);
+  }
+};
+
+// Agrega la función getAccessToken
+const getAccessToken = async () => {
+  const accessToken = localStorage.getItem('access_token');
+  if (!accessToken) {
+    const newAccessToken = await refreshToken();
+    return newAccessToken;
+  }
+  return accessToken;
+};
+
+// Agrega la función apiClient
+const apiClient = async (url, options) => {
+  const accessToken = await getAccessToken();
+  const headers = {
+    ...options.headers,
+    Authorization: `Bearer ${accessToken}`,
+  };
+  return api(url, { ...options, headers });
+};
+
+// Exporta la función apiClient
+export default apiClient;
+
+

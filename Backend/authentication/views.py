@@ -4,9 +4,12 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken
 from django.contrib.auth.models import User
-from .serializers import UserRegistrationSerializer, UserLoginSerializer, UserSerializer
+from .serializers import UserRegistrationSerializer, UserLoginSerializer, UserSerializer, LoginSerializer, RefreshTokenSerializer
 
-
+from rest_framework.views import APIView
+# from .serializers import LoginSerializer, RefreshTokenSerializer
+from rest_framework.authtoken.views import ObtainAuthToken
+from rest_framework.authtoken.models import Token
 @api_view(['POST'])
 @permission_classes([AllowAny])
 def register(request):
@@ -60,3 +63,31 @@ def profile(request):
     """
     serializer = UserSerializer(request.user)
     return Response(serializer.data, status=status.HTTP_200_OK)
+
+
+
+
+class LoginView(APIView):
+    def post(self, request):
+        username = request.data.get('username')
+        password = request.data.get('password')
+
+        user = authenticate(username=username, password=password)
+
+        if user is not None:
+            token, created = Token.objects.get_or_create(user=user)
+            return Response({'token': token.key})
+        else:
+            return Response({'error': 'Invalid credentials'}, status=status.HTTP_401_UNAUTHORIZED)
+
+class RefreshTokenView(APIView):
+    def post(self, request):
+        # Lógica de manejo del refreshToken
+        refresh_token = request.data.get('refresh_token')
+
+        try:
+            token = Token.objects.get(refresh_token=refresh_token)
+            new_token = Token.objects.create(user=token.user)
+            return Response({'token': new_token.key})
+        except Token.DoesNotExist:
+            return Response({'error': 'Invalid refresh token'}, status=status.HTTP_401_UNAUTHORIZED)
